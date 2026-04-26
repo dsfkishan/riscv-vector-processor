@@ -1,0 +1,26 @@
+# Vivado Generated Files
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg
+*.vcd
+.Xil/
+xsim.dir/
+webtalk/
+webtalk_pn.xml
+
+# Vivado Project Files (Keeps repo strictly to source code)
+*.xpr
+*.data/
+*.gen/
+*.runs/
+*.sim/
+*.cache/
+*.hw/
+*.ip_user_files/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
