@@ -112,18 +112,18 @@ vst: Vector Store. Writes a 128-bit vector register to a contiguous memory addre
   * 128-bit wide Vector Register File (vrf).
   * Vector ALU supporting parallel scalar processing.
   * Vector memory interfaces for 128-bit contiguous load/store operations.
-# Unified Scalar-Vector Memory Architecture
+## Unified Scalar-Vector Memory Architecture
 
 A **Unified Banked Memory System** supports both **32-bit scalar** and **128-bit vector** operations using the same physical memory, avoiding separate hardware for each.
 
-## 1. 128-bit Wide Datapath
+### 1. 128-bit Wide Datapath
 - Memory is organized as **128-bit rows**
 - **Vector Access (`vld`)**: Reads the full 128-bit row in one cycle
 - **Scalar Access (`lw`)**: Reads one 32-bit word from the row using a lane-selection MUX
 
 ---
 
-## 2. Four-Bank Physical Layout
+### 2. Four-Bank Physical Layout
 
 | Bank | Lane | Bit Range |
 |------|------|-----------|
@@ -131,11 +131,11 @@ A **Unified Banked Memory System** supports both **32-bit scalar** and **128-bit
 | Bank 1 | Lane 1 | 63:32 |
 | Bank 2 | Lane 2 | 95:64 |
 | Bank 3 | Lane 3 | 127:96 |
-### Modes:
+#### Modes:
 - **Vector Mode:** All four banks active
 - **Scalar Mode:** Only one bank active (power efficient)
-## 3. Addressing Logic
-### Scalar Instructions
+### 3. Addressing Logic
+#### Scalar Instructions
 `Addr[1:0]` selects the lane:
 | Addr[1:0] | Lane | Bank |
 |-----------|------|------|
@@ -143,7 +143,7 @@ A **Unified Banked Memory System** supports both **32-bit scalar** and **128-bit
 | 01 | Lane 1 | Bank 1 |
 | 10 | Lane 2 | Bank 2 |
 | 11 | Lane 3 | Bank 3 |
-### Vector Instructions
+#### Vector Instructions
 - Ignore `Addr[1:0]`
 - Require 128-bit aligned base address
 - Fetch full row
